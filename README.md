@@ -13,7 +13,7 @@ An indoor training log, biometric benchmark calculator, and progression tracker 
   - *Heavyweight Training*: Weight lifted (`kg`), sets, and reps per set.
   - *Jump Rope*: Total jump count.
 - **Date & Time Picker**: Integrated Flatpickr date-time picker (`DD/MM/YYYY HH:MM`).
-- **Recent Workouts Log**: Scrollable dashboard table (`max-h-[520px]`) with sticky headers, discipline dots, inline edit/delete actions, and pagination.
+- **Recent Workouts Log**: Scrollable dashboard table (`max-h-[520px]`) with sticky headers, discipline dots, inline edit/delete actions, and dark graphite pagination.
 
 ---
 
@@ -36,12 +36,12 @@ An indoor training log, biometric benchmark calculator, and progression tracker 
 ### Performance Analytics & Progression (`/analytics`)
 - **Time Range Filter**: Inspect trends over **7, 14, 30, 60, 90, 180, or 365 days**, or **All Time** (auto-selecting `All Time` when only older historical entries exist).
 - **Visual Charts (Chart.js)**:
-  - Primary full-width Daily Calories Burned bar chart.
-  - Daily Distance Logged area/line chart.
+  - Primary full-width Daily Calories Burned bar chart (amber).
+  - Daily Distance Logged area/line chart (sage green).
   - Activity Type Distribution doughnut breakdown.
-  - Daily Active Duration bar chart.
-  - Body Weight Progression chart with net weight change and an explicit empty state when a shorter window has no weigh-ins.
-- **Month-over-Month Comparison**: Compares active time, calories burned, distance, and completed sessions against the previous calendar month with 2px comparison bars and zero-baseline-safe deltas.
+  - Daily Active Duration bar chart (steel blue).
+  - Body Weight Progression chart (sky cyan) with net weight change and an explicit empty state when a shorter window has no weigh-ins.
+- **Month-over-Month Comparison**: Compares active time, calories burned, distance, and completed sessions against the previous calendar month with 2px comparison bars and zero-baseline-safe deltas (no misleading `+100%` or `-100%`).
 
 ---
 
@@ -63,7 +63,7 @@ An indoor training log, biometric benchmark calculator, and progression tracker 
 | Layer | Technology |
 |---|---|
 | **Backend Framework** | [Laravel 12](https://laravel.com/) (PHP 8.2+) |
-| **Testing Suite** | [Pest PHP 3](https://pestphp.com/) (46 Tests, 135 Assertions) |
+| **Testing Suite** | [Pest PHP 3](https://pestphp.com/) (47 Tests, 138 Assertions) |
 | **Code Formatter** | [Laravel Pint](https://laravel.com/docs/pint) |
 | **Database** | SQLite (with automatic persistent volume detection) |
 | **Frontend Reactive Logic** | [Alpine.js](https://alpinejs.dev/) |
@@ -138,7 +138,7 @@ This application is container-ready for deployment on **Render**, **Railway**, *
 ```bash
 php artisan test --compact
 ```
-*(46 tests passing with 135 assertions across Auth, Workouts, Biometrics, Goals, Streaks, History, Analytics, Database Export, and Profile).*
+*(47 tests passing with 138 assertions across Auth, Workouts, Biometrics, Goals, Streaks, History, Analytics, Database Export, and Profile).*
 
 ### Run Code Formatter
 ```bash
