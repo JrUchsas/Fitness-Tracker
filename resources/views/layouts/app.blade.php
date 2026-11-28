@@ -7,19 +7,22 @@
 
         <title>{{ trim(preg_replace('/^APP_NAME\s*=\s*/i', '', config('app.name', 'Fitness Tracker')), '"\' ') ?: 'Fitness Tracker' }} — Indoor Training Log</title>
 
+        <style>
+            @keyframes ftReveal { to { opacity: 1; } }
+            html { background-color: #141415; color: #ededed; color-scheme: dark; }
+            body { background-color: #141415; color: #ededed; margin: 0; opacity: 0; animation: ftReveal 0s 1.2s forwards; }
+            [x-cloak] { display: none !important; }
+            :where(svg) { width: 1rem; height: 1rem; }
+        </style>
+        <noscript><style>body { opacity: 1 !important; animation: none !important; }</style></noscript>
+
+        <!-- Scripts -->
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+
         <!-- Google Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-        <style>
-            html { background-color: #141415; color: #ededed; color-scheme: dark; }
-            body { background-color: #141415; color: #ededed; margin: 0; }
-            [x-cloak] { display: none !important; }
-        </style>
-
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
 
         <!-- Flatpickr Date Picker (DD/MM/YYYY Format) -->
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">

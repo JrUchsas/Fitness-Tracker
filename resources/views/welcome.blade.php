@@ -6,19 +6,22 @@
 
         <title>Fitness Tracker — Indoor Training & Biometrics</title>
 
+        <style>
+            @keyframes ftReveal { to { opacity: 1; } }
+            html { background-color: #141415; color: #ededed; color-scheme: dark; }
+            body { background-color: #141415; color: #ededed; margin: 0; opacity: 0; animation: ftReveal 0s 1.2s forwards; }
+            [x-cloak] { display: none !important; }
+            :where(svg) { width: 1rem; height: 1rem; }
+        </style>
+        <noscript><style>body { opacity: 1 !important; animation: none !important; }</style></noscript>
+
+        <!-- Scripts / Styles -->
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+
         <!-- Google Fonts -->
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-
-        <style>
-            html { background-color: #141415; color: #ededed; color-scheme: dark; }
-            body { background-color: #141415; color: #ededed; margin: 0; }
-            [x-cloak] { display: none !important; }
-        </style>
-
-        <!-- Scripts / Styles -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="h-full bg-[#141415] text-[#ededed] antialiased selection:bg-[#f59e0b]/25 selection:text-[#ededed]">
         <div class="min-h-screen flex flex-col justify-between bg-[#141415]">
