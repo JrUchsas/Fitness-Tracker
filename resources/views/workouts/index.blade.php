@@ -119,7 +119,7 @@
             </div>
 
             {{-- Workouts List / Table Card --}}
-            <div class="bg-[#19191b] rounded-2xl border border-white/[0.08] p-6 space-y-5">
+            <div id="workouts-history-container" data-ajax-pagination class="bg-[#19191b] rounded-2xl border border-white/[0.08] p-6 space-y-5 transition-opacity duration-150">
                 <div class="flex items-center justify-between pb-4 border-b border-white/[0.08]">
                     <div>
                         <h2 class="text-[16px] font-medium text-[#ededed] tracking-[-0.01em]">Logged activity sessions</h2>

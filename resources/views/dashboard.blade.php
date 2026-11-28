@@ -605,7 +605,7 @@
 
                 {{-- Recent Workouts Table Section (7 Columns) --}}
                 <div class="lg:col-span-7 bg-[#19191b] rounded-2xl border border-white/[0.08] p-6 h-full flex flex-col justify-between">
-                    <div>
+                    <div id="recent-workouts-container" data-ajax-pagination class="transition-opacity duration-150">
                         <div class="flex items-center justify-between mb-4 pb-4 border-b border-white/[0.08]">
                             <div>
                                 <h2 class="text-[16px] font-medium text-[#ededed] tracking-[-0.01em]">Recent workouts</h2>
