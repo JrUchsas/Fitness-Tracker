@@ -89,3 +89,22 @@ test('analytics formats singular session and honest zero-baseline comparison', f
     $response->assertDontSee('+100%');
     $response->assertSee('No weigh-ins in this range');
 });
+
+test('analytics does not show -100 percent when current month has zero workouts', function () {
+    $user = User::factory()->create();
+
+    Workout::factory()->create([
+        'user_id' => $user->id,
+        'type' => 'Indoor Cycling',
+        'duration_minutes' => 45,
+        'distance_km' => 12.5,
+        'calories_burned' => 250,
+        'workout_date' => now()->subMonth()->startOfMonth()->addDays(5),
+    ]);
+
+    $response = $this->actingAs($user)->get('/analytics');
+
+    $response->assertStatus(200);
+    $response->assertDontSee('-100%');
+    $response->assertSee('No logs yet');
+});

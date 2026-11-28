@@ -256,6 +256,9 @@
                                     @elseif($card['curr'] > 0)
                                         <span class="text-[#4cc38a]">{{ $card['currDelta'] }}</span>
                                         <span class="text-[#85858b]">vs {{ $prevMonthName }} (0)</span>
+                                    @elseif($card['prev'] > 0)
+                                        <span class="text-[#a1a1a6]">No logs yet</span>
+                                        <span class="text-[#85858b]">vs {{ $prevMonthName }} ({{ $card['prevFormatted'] }})</span>
                                     @else
                                         <span class="text-[#85858b]">No activity vs {{ $prevMonthName }}</span>
                                     @endif

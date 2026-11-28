@@ -146,7 +146,7 @@ class AnalyticsController extends Controller
         });
 
         $calcGrowth = function ($curr, $prev): ?int {
-            if ($prev == 0) {
+            if ($prev == 0 || $curr == 0) {
                 return null;
             }
 
