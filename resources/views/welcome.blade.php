@@ -11,6 +11,12 @@
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
+        <style>
+            html { background-color: #141415; color: #ededed; color-scheme: dark; }
+            body { background-color: #141415; color: #ededed; margin: 0; }
+            [x-cloak] { display: none !important; }
+        </style>
+
         <!-- Scripts / Styles -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>

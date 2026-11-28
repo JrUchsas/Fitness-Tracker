@@ -13,16 +13,18 @@
         <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
         <style>
+            html { background-color: #141415; color: #ededed; color-scheme: dark; }
+            body { background-color: #141415; color: #ededed; margin: 0; }
             [x-cloak] { display: none !important; }
         </style>
+
+        <!-- Scripts -->
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
 
         <!-- Flatpickr Date Picker (DD/MM/YYYY Format) -->
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/themes/dark.css">
-        <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-
-        <!-- Scripts -->
-        @vite(['resources/css/app.css', 'resources/js/app.js'])
+        <script defer src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
     </head>
     <body class="h-full bg-[#141415] text-[#ededed] antialiased selection:bg-[#f59e0b]/25 selection:text-[#ededed]">
         <div class="min-h-screen bg-[#141415] flex flex-col">
