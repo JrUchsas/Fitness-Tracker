@@ -423,7 +423,7 @@
                 }
             });
 
-            // Chart 4: Duration Bar Chart (Neutral Graphite)
+            // Chart 4: Duration Bar Chart (Steel Blue)
             const ctxDuration = document.getElementById('durationChart').getContext('2d');
             new Chart(ctxDuration, {
                 type: 'bar',
@@ -432,8 +432,8 @@
                     datasets: [{
                         label: 'Duration (min)',
                         data: durationData,
-                        backgroundColor: '#52525b',
-                        hoverBackgroundColor: '#ededed',
+                        backgroundColor: '#60a5fa',
+                        hoverBackgroundColor: '#93c5fd',
                         borderWidth: 0,
                         borderRadius: 4,
                         maxBarThickness: 28
@@ -453,7 +453,7 @@
                 }
             });
 
-            // Chart 5: Weight Line Chart (Off-white)
+            // Chart 5: Weight Line Chart (Sky Cyan)
             const weightCanvas = document.getElementById('weightChart');
             if (weightCanvas) {
                 const ctxWeight = weightCanvas.getContext('2d');
@@ -464,12 +464,12 @@
                         datasets: [{
                             label: 'Body Weight (kg)',
                             data: weightData,
-                            borderColor: '#ededed',
-                            backgroundColor: 'rgba(237, 237, 237, 0.08)',
+                            borderColor: '#38bdf8',
+                            backgroundColor: 'rgba(56, 189, 248, 0.12)',
                             borderWidth: 2,
                             tension: 0.25,
                             fill: true,
-                            pointBackgroundColor: '#ededed',
+                            pointBackgroundColor: '#38bdf8',
                             pointRadius: 3.5,
                             pointHoverRadius: 5
                         }]
