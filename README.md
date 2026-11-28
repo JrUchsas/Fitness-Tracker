@@ -1,87 +1,79 @@
-# 🏋️ Fitness Tracker — Indoor Exercise, Health Biometrics & Progression App
+# Fitness Tracker — Indoor Exercise, Biometrics & Progression App
 
-A modern, high-performance, dark-themed, fully responsive **Indoor Fitness, Biometric Health & Body Weight Progression Tracker** built with **Laravel 12**, **Alpine.js**, **Tailwind CSS**, **Chart.js**, and **Flatpickr**.
-
----
-
-## ✨ Features Overview
-
-### 🚴 Workout Logging & Dynamic Modals
-- **Supported Activities**: Indoor Cycling, Treadmill, Heavyweight Training, Jump Rope, Yoga, Calisthenics, HIIT, and Custom Indoor Exercises.
-- **Activity-Specific Inputs**:
-  - *Heavyweight Training*: Weight lifted (`kg`), sets, reps per set, and total volume calculation.
-  - *Jump Rope*: Total jumps counter.
-  - *Indoor Cycling & Treadmill*: Distance (`km`) and speed (`km/h`) tracking.
-- **Smart Calorie Auto-Estimation**: Real-time calorie burn predictions based on intensity, duration, and exercise type.
-- **Date & Time Picker**: Integrated Flatpickr date-time picker with universal formatting (`DD/MM/YYYY HH:MM`).
-- **Recent Workouts Scroll Container**: Dashboard recent workouts table features an internal custom scrollbar (`max-h-[500px]`) and sticky table headers (`sticky top-0`) to match the log workout modal in height.
+An indoor training log, biometric benchmark calculator, and progression tracker built with **Laravel 12**, **Alpine.js**, **Tailwind CSS v4**, **Chart.js**, and **Flatpickr**. Styled in a quiet dark graphite interface (`Inter` + `JetBrains Mono`) with calibrated `tabular-nums` telemetry and a single signal-amber accent.
 
 ---
 
-### 📜 Dedicated Workout History (`/workouts`)
-- **Full History View**: Browse your complete training history with date, activity type, duration, distance, calories, and full session notes.
-- **Activity & Keyword Filters**: Filter by activity type and search through session notes in real-time.
-- **Interactive Dashboard Link**: Clicking the **"Total Logged"** badge on the dashboard instantly navigates to the complete Workout History page.
-- **Summary Metrics**: Live statistics displaying Total Workouts, Active Hours, Total Distance, and Total Calories Burned.
-- **Pagination**: Smooth pagination with page-size controls.
+## Features Overview
+
+### Workout Logging & Dynamic Inputs
+- **Supported Disciplines**: Indoor Cycling, Treadmill, Heavyweight Training, Jump Rope, Yoga, and Other.
+- **Discipline-Specific Fields**:
+  - *Indoor Cycling & Treadmill*: Distance (`km`) and speed (`km/h`).
+  - *Heavyweight Training*: Weight lifted (`kg`), sets, and reps per set.
+  - *Jump Rope*: Total jump count.
+- **Date & Time Picker**: Integrated Flatpickr date-time picker (`DD/MM/YYYY HH:MM`).
+- **Recent Workouts Log**: Scrollable dashboard table (`max-h-[520px]`) with sticky headers, discipline dots, inline edit/delete actions, and pagination.
 
 ---
 
-### ⚕️ Health Biometrics & Target Weight Engine
-- **Body Mass Index (BMI)**: Numeric BMI calculation with status badges (*Underweight*, *Normal Weight*, *Overweight*, *Obese*) and a 4-zone visual gauge bar.
-- **Resting BMR (Basal Metabolic Rate)**: Accurate resting energy expenditure using the **Mifflin-St Jeor formula**.
-- **Daily Maintenance TDEE**: Daily caloric needs computed for 5 activity levels (*Sedentary*, *Lightly Active*, *Moderately Active*, *Very Active*, *Extra Active*).
-- **Ideal Target Weight**: Computes the healthy weight range span ($18.5 - 24.9$ BMI) and recommended target weight based on height.
-- **Interactive Biometrics Modal**: Glassmorphic Alpine.js popup modal with smooth scale-fade transitions to update biometrics directly from the dashboard.
+### Workout History (`/workouts`)
+- **Full History View**: Browse every logged session with date, discipline, duration, distance, calories, and full session notes.
+- **Discipline & Keyword Filters**: Filter by workout type and search across session notes or activity names.
+- **Summary Telemetry**: Totals for sessions, active hours, calories burned, and distance logged.
 
 ---
 
-### 📊 Performance Analytics & Progression (`/analytics`)
-- **Interactive Time Range Filter**: View performance metrics over **7, 14, 30, 60, or 90 days**.
-- **Visual Charting (Chart.js)**:
-  - Daily Calories Burned trend line.
-  - Daily Distance Covered trend line.
-  - Daily Active Minutes trend line.
-  - Activity Type Distribution doughnut chart.
-- **⚖️ Body Weight Progression**: Dedicated weight timeline chart (`kg` vs date) with trend badges (*Loss*, *Gain*, *Maintained*).
-- **📅 Month-over-Month Comparisons**: Compares current calendar month totals against the previous month with growth percentage badges (e.g. `▲ +18% vs last month`).
+### Health Biometrics & Target Weight Engine
+- **Body Mass Index (BMI)**: Numeric BMI with status classification (*Underweight*, *Normal Weight*, *Overweight*, *Obese*) and a 4-zone gauge bar.
+- **Resting BMR**: Baseline resting energy expenditure via the **Mifflin-St Jeor equation**.
+- **Daily Maintenance TDEE**: Caloric maintenance estimate across 5 activity levels (*Sedentary* through *Extra Active*).
+- **Healthy Weight Span**: Target weight range (`18.5–24.9` BMI) and optimal midpoint based on height.
+- **Body Weight Log**: Quick modal weigh-in logger on the dashboard that records historical `WeightLog` entries and updates your current profile weight.
 
 ---
 
-### 🏆 Gamification & Fitness Goals
-- **🔥 Active Daily Streak Counter**: Real-time streak tracking of consecutive active days displayed in the navigation bar.
-- **🎯 Weekly Fitness Goals**: Set and monitor weekly progress for active minutes, calories burned, and total workout sessions.
-- **🏆 Trophy Room (Personal Records)**: Automatic awards for All-Time Max Weight Lifted, Max Distance, Max Calories Burned, and Longest Duration.
+### Performance Analytics & Progression (`/analytics`)
+- **Time Range Filter**: Inspect trends over **7, 14, 30, 60, 90, 180, or 365 days**, or **All Time** (auto-selecting `All Time` when only older historical entries exist).
+- **Visual Charts (Chart.js)**:
+  - Primary full-width Daily Calories Burned bar chart.
+  - Daily Distance Logged area/line chart.
+  - Activity Type Distribution doughnut breakdown.
+  - Daily Active Duration bar chart.
+  - Body Weight Progression chart with net weight change and an explicit empty state when a shorter window has no weigh-ins.
+- **Month-over-Month Comparison**: Compares active time, calories burned, distance, and completed sessions against the previous calendar month with 2px comparison bars and zero-baseline-safe deltas.
 
 ---
 
-### 💾 Database Backup & Cloud-to-Local Sync
-- **One-Click Backup**: Download your live SQLite database directly from `/profile` (`/export-database`) to easily back up data or sync cloud workouts to your local development environment.
+### Weekly Targets, Streaks & Personal Records
+- **Active Daily Streak**: Tracks consecutive workout days in the dashboard header.
+- **Weekly Goals**: Editable weekly targets for active minutes, calories burned, and workout sessions.
+- **Personal Records**: All-time peak marks for Max Weight, Max Distance, Max Calories, and Max Duration.
 
 ---
 
-### 🔒 Account Management & Deletion
-- **Isolated Deletion Modal**: Teleported directly to `document.body` to ensure crystal-clear visual styling without blur or click interception.
-- **Password Verification**: Secure confirmation requiring current password to permanently wipe data.
+### Database Backup & Account Management
+- **One-Click SQLite Export**: Download your live `.sqlite` database file anytime from `/profile` (`/export-db`).
+- **Account Deletion Modal**: Teleported confirmation modal requiring current password verification.
 
 ---
 
-## 🛠️ Technology Stack
+## Technology Stack
 
 | Layer | Technology |
 |---|---|
 | **Backend Framework** | [Laravel 12](https://laravel.com/) (PHP 8.2+) |
-| **Testing Suite** | [Pest PHP 3](https://pestphp.com/) (42 Feature Tests, 121 Assertions) |
+| **Testing Suite** | [Pest PHP 3](https://pestphp.com/) (46 Tests, 135 Assertions) |
 | **Code Formatter** | [Laravel Pint](https://laravel.com/docs/pint) |
 | **Database** | SQLite (with automatic persistent volume detection) |
 | **Frontend Reactive Logic** | [Alpine.js](https://alpinejs.dev/) |
-| **Styling** | [Tailwind CSS](https://tailwindcss.com/) |
+| **Styling** | [Tailwind CSS v4](https://tailwindcss.com/) |
 | **Charts** | [Chart.js](https://www.chartjs.org/) |
 | **Date-Time Picker** | [Flatpickr](https://flatpickr.js.org/) |
 
 ---
 
-## 🚀 Local Development Setup
+## Local Development Setup
 
 ### Prerequisites
 - **PHP** >= 8.2 with `pdo_sqlite`, `zip`, and `curl` extensions
@@ -126,27 +118,27 @@ A modern, high-performance, dark-themed, fully responsive **Indoor Fitness, Biom
 
 ---
 
-## 🚢 Deployment & Docker Persistence
+## Deployment & Docker Persistence
 
 This application is container-ready for deployment on **Render**, **Railway**, **Fly.io**, or **Laravel Cloud**.
 
 - **Persistent Disk**: Mount your cloud persistent volume at `/var/data`.
-- **Automatic Fallback**: [`config/database.php`](file:///d:/All%20Codes/PHP%20Projects/Fitness%20Tracker/config/database.php) automatically detects `/var/data` and uses `/var/data/database.sqlite`.
-- **Safe Boot Strategy ([`Dockerfile`](file:///d:/All%20Codes/PHP%20Projects/Fitness%20Tracker/Dockerfile))**:
+- **Automatic Fallback**: [`config/database.php`](config/database.php) automatically detects `/var/data` and uses `/var/data/database.sqlite`.
+- **Safe Boot Strategy ([`Dockerfile`](Dockerfile))**:
   ```sh
   mkdir -p /var/data && (test -f /var/data/database.sqlite || (test -f database/database.sqlite && cp database/database.sqlite /var/data/database.sqlite) || touch /var/data/database.sqlite) && php artisan migrate --force && php -S 0.0.0.0:${PORT:-8000} -t public/
   ```
-  On first boot, it initializes `/var/data/database.sqlite`. On subsequent restarts or redeployments, it **never overwrites** your saved workouts.
+  On first boot, it initializes `/var/data/database.sqlite`. On subsequent restarts or redeployments, it preserves your saved workouts.
 
 ---
 
-## 🧪 Testing & Quality Assurance
+## Testing & Quality Assurance
 
 ### Run Pest Test Suite
 ```bash
 php artisan test --compact
 ```
-*(42 Feature Tests passing with 121 assertions across Auth, Workouts, Biometrics, Goals, Streaks, History, Analytics, and Profile).*
+*(46 tests passing with 135 assertions across Auth, Workouts, Biometrics, Goals, Streaks, History, Analytics, Database Export, and Profile).*
 
 ### Run Code Formatter
 ```bash
@@ -155,6 +147,6 @@ vendor/bin/pint --format agent
 
 ---
 
-## 📄 License
+## License
 
 This application is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).

@@ -48,3 +48,44 @@ test('user can select different day ranges on analytics page', function () {
     $response->assertStatus(200);
     $response->assertSee('Last 30 Days (1 Month)');
 });
+
+test('analytics defaults to all time when user only has older historical workouts', function () {
+    $user = User::factory()->create();
+
+    Workout::factory()->create([
+        'user_id' => $user->id,
+        'type' => 'Indoor Cycling',
+        'duration_minutes' => 45,
+        'distance_km' => 18.5,
+        'calories_burned' => 410,
+        'workout_date' => now()->subDays(120),
+    ]);
+
+    $response = $this->actingAs($user)->get('/analytics');
+
+    $response->assertStatus(200);
+    $response->assertViewHas('selectedDays', 'all');
+    $response->assertSee('410');
+});
+
+test('analytics formats singular session and honest zero-baseline comparison', function () {
+    $user = User::factory()->create();
+
+    Workout::factory()->create([
+        'user_id' => $user->id,
+        'type' => 'Treadmill',
+        'duration_minutes' => 20,
+        'distance_km' => 5.0,
+        'calories_burned' => 70,
+        'workout_date' => now(),
+    ]);
+
+    $response = $this->actingAs($user)->get('/analytics');
+
+    $response->assertStatus(200);
+    $response->assertSee('1');
+    $response->assertSee('session');
+    $response->assertDontSee('1 sessions');
+    $response->assertDontSee('+100%');
+    $response->assertSee('No weigh-ins in this range');
+});

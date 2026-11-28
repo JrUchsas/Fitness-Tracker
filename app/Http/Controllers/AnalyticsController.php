@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Workout;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -15,6 +16,9 @@ class AnalyticsController extends Controller
     {
         $user = $request->user();
 
+        $allWorkouts = $user->workouts()->get();
+        $allWeightLogs = $user->weightLogs()->orderBy('logged_date', 'asc')->orderBy('id', 'asc')->get();
+
         // Available day range options
         $dayOptions = [
             7 => 'Last 7 Days',
@@ -22,30 +26,75 @@ class AnalyticsController extends Controller
             30 => 'Last 30 Days (1 Month)',
             60 => 'Last 60 Days (2 Months)',
             90 => 'Last 90 Days (3 Months)',
+            180 => 'Last 180 Days (6 Months)',
+            365 => 'Last 365 Days (1 Year)',
+            'all' => 'All Time',
         ];
 
-        $selectedDays = (int) $request->query('days', 14);
-        if (! array_key_exists($selectedDays, $dayOptions)) {
-            $selectedDays = 14;
+        $requestedDays = $request->query('days');
+        if ($requestedDays === null) {
+            $defaultCutoff = now()->subDays(13)->startOfDay();
+            $hasRecentWorkouts = $allWorkouts->contains(fn (Workout $w): bool => $w->workout_date >= $defaultCutoff);
+            $hasRecentWeights = $allWeightLogs->contains(fn ($log): bool => $log->logged_date >= $defaultCutoff->copy()->startOfDay());
+
+            if (! $hasRecentWorkouts && ! $hasRecentWeights && ($allWorkouts->isNotEmpty() || $allWeightLogs->isNotEmpty())) {
+                $selectedDays = 'all';
+            } else {
+                $selectedDays = 14;
+            }
+        } elseif ($requestedDays === 'all') {
+            $selectedDays = 'all';
+        } else {
+            $selectedDays = (int) $requestedDays;
+            if (! array_key_exists($selectedDays, $dayOptions)) {
+                $selectedDays = 14;
+            }
         }
 
         // 1. Daily Trends for Selected Days Range
-        $startDate = now()->subDays($selectedDays - 1)->startOfDay();
-        $endDate = now()->endOfDay();
+        if ($selectedDays === 'all') {
+            $dates = collect();
+            if ($allWorkouts->isNotEmpty()) {
+                $dates->push(Carbon::parse($allWorkouts->min('workout_date'))->setTimezone('Asia/Dhaka'));
+                $dates->push(Carbon::parse($allWorkouts->max('workout_date'))->setTimezone('Asia/Dhaka'));
+            }
+            if ($allWeightLogs->isNotEmpty()) {
+                $dates->push(Carbon::parse($allWeightLogs->min('logged_date'))->setTimezone('Asia/Dhaka'));
+                $dates->push(Carbon::parse($allWeightLogs->max('logged_date'))->setTimezone('Asia/Dhaka'));
+            }
 
-        $recentWorkouts = $user->workouts()
-            ->whereBetween('workout_date', [$startDate, $endDate])
-            ->get();
+            if ($dates->isEmpty()) {
+                $startDate = now()->setTimezone('Asia/Dhaka')->subDays(13)->startOfDay();
+                $endDate = now()->setTimezone('Asia/Dhaka')->endOfDay();
+            } else {
+                $startDate = $dates->min()->copy()->startOfDay();
+                $endDate = $dates->max()->copy()->endOfDay();
+                if ($startDate->diffInDays($endDate) < 6) {
+                    $startDate = $endDate->copy()->subDays(6)->startOfDay();
+                }
+            }
+        } else {
+            $startDate = now()->setTimezone('Asia/Dhaka')->subDays($selectedDays - 1)->startOfDay();
+            $endDate = now()->setTimezone('Asia/Dhaka')->endOfDay();
+        }
+
+        $recentWorkouts = $allWorkouts->filter(function (Workout $w) use ($startDate, $endDate): bool {
+            $d = $w->workout_date->setTimezone('Asia/Dhaka');
+
+            return $d->greaterThanOrEqualTo($startDate->copy()->setTimezone($d->timezone))
+                && $d->lessThanOrEqualTo($endDate->copy()->setTimezone($d->timezone));
+        });
 
         $dailyLabels = [];
         $dailyCalories = [];
         $dailyDistance = [];
         $dailyDuration = [];
 
-        for ($i = $selectedDays - 1; $i >= 0; $i--) {
-            $date = now()->setTimezone('Asia/Dhaka')->subDays($i);
-            $dateStr = $date->format('Y-m-d');
-            $dailyLabels[] = $date->format('d/m/Y');
+        $cursor = $startDate->copy()->startOfDay();
+        $lastDay = $endDate->copy()->startOfDay();
+        while ($cursor->lessThanOrEqualTo($lastDay)) {
+            $dateStr = $cursor->format('Y-m-d');
+            $dailyLabels[] = $cursor->format('d/m/Y');
 
             $dayWorkouts = $recentWorkouts->filter(function (Workout $w) use ($dateStr) {
                 return $w->workout_date->setTimezone('Asia/Dhaka')->format('Y-m-d') === $dateStr;
@@ -54,10 +103,11 @@ class AnalyticsController extends Controller
             $dailyCalories[] = (int) $dayWorkouts->sum('calories_burned');
             $dailyDistance[] = (float) round($dayWorkouts->sum('distance_km'), 2);
             $dailyDuration[] = (int) $dayWorkouts->sum('duration_minutes');
+
+            $cursor->addDay();
         }
 
         // 2. Activity Type Breakdown
-        $allWorkouts = $user->workouts()->get();
 
         $typeBreakdown = $allWorkouts->groupBy('type')->map(function ($items, $type) {
             return [
@@ -95,30 +145,48 @@ class AnalyticsController extends Controller
             return $w->workout_date >= $prevMonthStart && $w->workout_date <= $prevMonthEnd;
         });
 
-        $calcGrowth = function ($curr, $prev) {
+        $calcGrowth = function ($curr, $prev): ?int {
             if ($prev == 0) {
-                return $curr > 0 ? 100 : 0;
+                return null;
             }
 
             return (int) round((($curr - $prev) / $prev) * 100);
         };
 
+        $minutesCurrent = (int) $currentMonthWorkouts->sum('duration_minutes');
+        $minutesPrev = (int) $prevMonthWorkouts->sum('duration_minutes');
+        $caloriesCurrent = (int) $currentMonthWorkouts->sum('calories_burned');
+        $caloriesPrev = (int) $prevMonthWorkouts->sum('calories_burned');
+        $distanceCurrent = (float) $currentMonthWorkouts->sum('distance_km');
+        $distancePrev = (float) $prevMonthWorkouts->sum('distance_km');
+        $sessionsCurrent = $currentMonthWorkouts->count();
+        $sessionsPrev = $prevMonthWorkouts->count();
+
         $monthlyGrowth = [
-            'minutesCurrent' => $currentMonthWorkouts->sum('duration_minutes'),
-            'minutesGrowth' => $calcGrowth($currentMonthWorkouts->sum('duration_minutes'), $prevMonthWorkouts->sum('duration_minutes')),
+            'currentMonthName' => now()->format('M'),
+            'prevMonthName' => now()->subMonth()->format('M'),
 
-            'caloriesCurrent' => $currentMonthWorkouts->sum('calories_burned'),
-            'caloriesGrowth' => $calcGrowth($currentMonthWorkouts->sum('calories_burned'), $prevMonthWorkouts->sum('calories_burned')),
+            'minutesCurrent' => $minutesCurrent,
+            'minutesPrev' => $minutesPrev,
+            'minutesGrowth' => $calcGrowth($minutesCurrent, $minutesPrev),
 
-            'distanceCurrent' => (float) $currentMonthWorkouts->sum('distance_km'),
-            'distanceGrowth' => $calcGrowth($currentMonthWorkouts->sum('distance_km'), $prevMonthWorkouts->sum('distance_km')),
+            'caloriesCurrent' => $caloriesCurrent,
+            'caloriesPrev' => $caloriesPrev,
+            'caloriesGrowth' => $calcGrowth($caloriesCurrent, $caloriesPrev),
 
-            'sessionsCurrent' => $currentMonthWorkouts->count(),
-            'sessionsGrowth' => $calcGrowth($currentMonthWorkouts->count(), $prevMonthWorkouts->count()),
+            'distanceCurrent' => $distanceCurrent,
+            'distancePrev' => $distancePrev,
+            'distanceGrowth' => $calcGrowth($distanceCurrent, $distancePrev),
+
+            'sessionsCurrent' => $sessionsCurrent,
+            'sessionsPrev' => $sessionsPrev,
+            'sessionsGrowth' => $calcGrowth($sessionsCurrent, $sessionsPrev),
         ];
 
         // 5. Body Weight Progression Logs
-        $weightLogs = $user->weightLogs()->where('logged_date', '>=', $startDate->format('Y-m-d'))->get();
+        $weightLogs = $selectedDays === 'all'
+            ? $allWeightLogs
+            : $allWeightLogs->filter(fn ($log): bool => $log->logged_date->format('Y-m-d') >= $startDate->format('Y-m-d'));
         $weightLabels = [];
         $weightData = [];
 
@@ -127,7 +195,6 @@ class AnalyticsController extends Controller
             $weightData[] = (float) $log->weight_kg;
         }
 
-        $allWeightLogs = $user->weightLogs()->orderBy('logged_date', 'asc')->orderBy('id', 'asc')->get();
         $latestWeight = $allWeightLogs->last()?->weight_kg ?? $user->weight_kg;
         $initialWeight = $allWeightLogs->first()?->weight_kg;
         $weightChange = ($initialWeight && $latestWeight) ? round($latestWeight - $initialWeight, 1) : 0;

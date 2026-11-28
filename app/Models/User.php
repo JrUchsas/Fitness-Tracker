@@ -106,22 +106,22 @@ class User extends Authenticatable
         $bmi = $this->bmi;
 
         if ($bmi === null) {
-            return ['label' => 'Not Configured', 'class' => 'bg-slate-800 text-slate-400 border-slate-700', 'color' => 'slate'];
+            return ['label' => 'Not Configured', 'class' => 'bg-[#232325] text-[#85858b] border-white/[0.08]', 'color' => 'slate'];
         }
 
         if ($bmi < 18.5) {
-            return ['label' => 'Underweight', 'class' => 'bg-blue-500/10 text-blue-400 border-blue-500/30', 'color' => 'blue'];
+            return ['label' => 'Underweight', 'class' => 'bg-[#60a5fa]/10 text-[#60a5fa] border-[#60a5fa]/25', 'color' => 'blue'];
         }
 
         if ($bmi < 25.0) {
-            return ['label' => 'Normal Weight', 'class' => 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30', 'color' => 'emerald'];
+            return ['label' => 'Normal Weight', 'class' => 'bg-[#4cc38a]/10 text-[#4cc38a] border-[#4cc38a]/25', 'color' => 'emerald'];
         }
 
         if ($bmi < 30.0) {
-            return ['label' => 'Overweight', 'class' => 'bg-amber-500/10 text-amber-400 border-amber-500/30', 'color' => 'amber'];
+            return ['label' => 'Overweight', 'class' => 'bg-[#f59e0b]/10 text-[#f59e0b] border-[#f59e0b]/25', 'color' => 'amber'];
         }
 
-        return ['label' => 'Obese', 'class' => 'bg-rose-500/10 text-rose-400 border-rose-500/30', 'color' => 'rose'];
+        return ['label' => 'Obese', 'class' => 'bg-[#e5484d]/10 text-[#e5484d] border-[#e5484d]/25', 'color' => 'rose'];
     }
 
     /**

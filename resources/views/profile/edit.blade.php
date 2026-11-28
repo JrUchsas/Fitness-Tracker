@@ -1,41 +1,45 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-black text-2xl text-white tracking-tight leading-tight">
-            {{ __('Profile') }}
-        </h2>
+        <div>
+            <h1 class="text-[24px] sm:text-[28px] font-medium text-[#ededed] tracking-[-0.02em] leading-[1.15]">
+                {{ __('Profile') }}
+            </h1>
+            <p class="text-[13px] text-[#a1a1a6] mt-1">
+                Account information, biometric baseline, database backup, and security
+            </p>
+        </div>
     </x-slot>
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-            
-            <div class="bg-slate-900 rounded-3xl border border-slate-800 p-6 sm:p-8 shadow-2xl">
-                <div class="max-w-2xl">
-                    @include('profile.partials.update-profile-information-form')
-                </div>
+    <div class="py-8">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+
+            <div class="bg-[#19191b] rounded-2xl border border-white/[0.08] p-6">
+                @include('profile.partials.update-profile-information-form')
             </div>
 
-            <div class="bg-slate-900 rounded-3xl border border-slate-800 p-6 sm:p-8 shadow-2xl">
-                <div class="max-w-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="bg-[#19191b] rounded-2xl border border-white/[0.08] p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <div>
-                        <h3 class="text-lg font-bold text-white">Database Backup & Local Sync</h3>
-                        <p class="text-xs text-slate-400 mt-1">Download your live cloud database file anytime to sync all online workouts to localhost.</p>
+                        <h2 class="text-[16px] font-medium text-[#ededed]">Database backup</h2>
+                        <p class="text-[13px] text-[#85858b] mt-1">Download your SQLite database file to back up or sync workouts locally.</p>
                     </div>
-                    <a href="{{ route('export-db') }}" class="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs rounded-xl shadow-lg transition duration-150 flex items-center gap-2 shrink-0">
-                        💾 Download Backup (.sqlite)
+                    <a href="{{ route('export-db') }}" class="h-9 px-4 bg-[#232325] hover:bg-[#2c2c30] border border-white/[0.08] text-[#ededed] font-medium text-[13px] rounded-lg transition-colors duration-150 inline-flex items-center gap-2 shrink-0 self-start sm:self-auto">
+                        <svg class="w-4 h-4 text-[#85858b]" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                            <polyline points="7 10 12 15 17 10" />
+                            <line x1="12" y1="15" x2="12" y2="3" />
+                        </svg>
+                        Download backup (.sqlite)
                     </a>
                 </div>
             </div>
 
-            <div class="bg-slate-900 rounded-3xl border border-slate-800 p-6 sm:p-8 shadow-2xl">
-                <div class="max-w-2xl">
-                    @include('profile.partials.update-password-form')
-                </div>
+            <div class="bg-[#19191b] rounded-2xl border border-white/[0.08] p-6">
+                @include('profile.partials.update-password-form')
             </div>
 
-            <div class="bg-slate-900 rounded-3xl border border-slate-800 p-6 sm:p-8 shadow-2xl">
-                <div class="max-w-2xl">
-                    @include('profile.partials.delete-user-form')
-                </div>
+            <div class="bg-[#19191b] rounded-2xl border border-white/[0.08] p-6">
+                @include('profile.partials.delete-user-form')
             </div>
 
         </div>

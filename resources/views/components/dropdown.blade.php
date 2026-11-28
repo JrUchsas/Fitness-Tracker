@@ -1,4 +1,4 @@
-@props(['align' => 'right', 'width' => '56', 'contentClasses' => 'py-1.5 bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden'])
+@props(['align' => 'right', 'width' => '56', 'contentClasses' => 'py-1.5 bg-[#19191b] border border-white/[0.08] rounded-xl shadow-[0_12px_32px_rgba(0,0,0,0.45)] overflow-hidden'])
 
 @php
 $alignmentClasses = match ($align) {
@@ -20,12 +20,12 @@ $width = match ($width) {
     </div>
 
     <div x-show="open"
-            x-transition:enter="transition ease-out duration-200"
-            x-transition:enter-start="opacity-0 scale-95"
-            x-transition:enter-end="opacity-100 scale-100"
-            x-transition:leave="transition ease-in duration-75"
-            x-transition:leave-start="opacity-100 scale-100"
-            x-transition:leave-end="opacity-0 scale-95"
+            x-transition:enter="transition-[transform,opacity] ease-[cubic-bezier(0.22,1,0.36,1)] duration-150"
+            x-transition:enter-start="opacity-0 -translate-y-1"
+            x-transition:enter-end="opacity-100 translate-y-0"
+            x-transition:leave="transition-[transform,opacity] ease-in duration-100"
+            x-transition:leave-start="opacity-100 translate-y-0"
+            x-transition:leave-end="opacity-0 -translate-y-1"
             class="absolute z-50 mt-2 {{ $width }} {{ $alignmentClasses }}"
             style="display: none;"
             @click="open = false">

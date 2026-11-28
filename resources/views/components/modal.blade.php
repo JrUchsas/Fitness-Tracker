@@ -18,10 +18,8 @@ $maxWidth = [
     x-data="{
         show: @js($show),
         focusables() {
-            // All focusable element types...
             let selector = 'a, button, input:not([type=\'hidden\']), textarea, select, details, [tabindex]:not([tabindex=\'-1\'])'
             return [...$el.querySelectorAll(selector)]
-                // All non-disabled elements...
                 .filter(el => ! el.hasAttribute('disabled'))
         },
         firstFocusable() { return this.focusables()[0] },
@@ -52,12 +50,12 @@ $maxWidth = [
     <!-- Backdrop Overlay -->
     <div
         x-show="show"
-        class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm transition-opacity"
+        class="fixed inset-0 bg-[#0f0f10]/80 backdrop-blur-sm transition-opacity duration-150"
         x-on:click="show = false"
-        x-transition:enter="ease-out duration-300"
+        x-transition:enter="ease-[cubic-bezier(0.22,1,0.36,1)] duration-200"
         x-transition:enter-start="opacity-0"
         x-transition:enter-end="opacity-100"
-        x-transition:leave="ease-in duration-200"
+        x-transition:leave="ease-in duration-150"
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
     ></div>
@@ -65,13 +63,13 @@ $maxWidth = [
     <!-- Modal Dialog Content -->
     <div
         x-show="show"
-        class="relative z-10 my-8 bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl transform transition-all w-full {{ $maxWidth }} mx-auto text-left"
-        x-transition:enter="ease-out duration-300"
-        x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-        x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
-        x-transition:leave="ease-in duration-200"
-        x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
-        x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
+        class="relative z-10 my-8 bg-[#19191b] border border-white/[0.08] rounded-2xl overflow-hidden shadow-[0_16px_48px_rgba(0,0,0,0.55)] w-full {{ $maxWidth }} mx-auto text-left"
+        x-transition:enter="transition-[transform,opacity] ease-[cubic-bezier(0.22,1,0.36,1)] duration-200"
+        x-transition:enter-start="opacity-0 translate-y-2"
+        x-transition:enter-end="opacity-100 translate-y-0"
+        x-transition:leave="transition-[transform,opacity] ease-in duration-150"
+        x-transition:leave-start="opacity-100 translate-y-0"
+        x-transition:leave-end="opacity-0 translate-y-2"
     >
         {{ $slot }}
     </div>
