@@ -36,3 +36,4 @@ database/*.sqlite
 /boost.json
 /mcp.json
 /storage/framework/lsp-*.php
+/resources/resources/
