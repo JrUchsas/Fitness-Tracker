@@ -25,3 +25,14 @@ Thumbs.db
 *.sqlite
 *.sqlite-journal
 database/*.sqlite
+
+# AI / Agent tooling & local IDE artifacts
+/.agents/
+/.ai/
+/.claude/
+/.cursor/
+/AGENTS.md
+/CLAUDE.md
+/boost.json
+/mcp.json
+/storage/framework/lsp-*.php
