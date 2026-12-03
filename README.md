@@ -2,6 +2,8 @@
 
 An indoor training log, biometric benchmark calculator, and progression tracker built with **Laravel 12**, **Alpine.js**, **Tailwind CSS v4**, **Chart.js**, and **Flatpickr**. Styled in a quiet dark graphite interface (`Inter` + `JetBrains Mono`) with calibrated `tabular-nums` telemetry and a single signal-amber accent.
 
+**Live Demo:** [https://fitness-tracker-6nm7.onrender.com/](https://fitness-tracker-6nm7.onrender.com/)
+
 ---
 
 ## Features Overview
